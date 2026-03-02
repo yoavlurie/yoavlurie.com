@@ -1,0 +1,321 @@
+/* ------------------------------------------------
+   yoavlurie.com — Global Styles
+   Typography-driven. Black/white. Restrained.
+   ------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-black: #111111;
+  --color-dark: #333333;
+  --color-mid: #666666;
+  --color-light: #999999;
+  --color-border: #e0e0e0;
+  --color-bg: #ffffff;
+  --color-bg-subtle: #fafafa;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --max-width: 720px;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-black);
+  background-color: var(--color-bg);
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+/* ------------------------------------------------
+   Layout
+   ------------------------------------------------ */
+
+.site-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+@media (max-width: 640px) {
+  .site-container {
+    padding: var(--space-lg) var(--space-sm);
+  }
+}
+
+/* ------------------------------------------------
+   Navigation
+   ------------------------------------------------ */
+
+nav {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--color-mid);
+  text-decoration: none;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--color-black);
+}
+
+/* ------------------------------------------------
+   Sections
+   ------------------------------------------------ */
+
+section {
+  margin-bottom: var(--space-xl);
+}
+
+/* ------------------------------------------------
+   Typography
+   ------------------------------------------------ */
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--color-black);
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+h2 {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-light);
+  margin-bottom: var(--space-md);
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-black);
+  margin-bottom: 0.25rem;
+}
+
+p {
+  color: var(--color-dark);
+  max-width: 60ch;
+}
+
+.subline {
+  font-size: 1.125rem;
+  color: var(--color-mid);
+  margin-top: var(--space-xs);
+  font-weight: 400;
+}
+
+.thesis {
+  margin-top: var(--space-md);
+  color: var(--color-dark);
+  line-height: 1.75;
+}
+
+/* ------------------------------------------------
+   Lists
+   ------------------------------------------------ */
+
+.focus-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.focus-list li {
+  color: var(--color-dark);
+  padding-left: 1rem;
+  position: relative;
+}
+
+.focus-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 4px;
+  height: 4px;
+  background: var(--color-light);
+  border-radius: 50%;
+}
+
+/* ------------------------------------------------
+   Projects
+   ------------------------------------------------ */
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.project-item {
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.project-item:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.project-name {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-black);
+  flex-shrink: 0;
+}
+
+.project-desc {
+  font-size: 0.875rem;
+  color: var(--color-mid);
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .project-item {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .project-desc {
+    text-align: left;
+  }
+}
+
+.project-link {
+  color: var(--color-black);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.project-link:hover {
+  color: var(--color-mid);
+}
+
+/* ------------------------------------------------
+   Writing
+   ------------------------------------------------ */
+
+.writing-intro {
+  margin-bottom: var(--space-md);
+  color: var(--color-mid);
+  font-size: 0.9375rem;
+}
+
+.writing-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.writing-list a {
+  color: var(--color-dark);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.writing-list a:hover {
+  color: var(--color-black);
+  border-bottom-color: var(--color-border);
+}
+
+/* ------------------------------------------------
+   Links
+   ------------------------------------------------ */
+
+.links-row {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.links-row a {
+  color: var(--color-mid);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  transition: color 0.2s ease;
+}
+
+.links-row a:hover {
+  color: var(--color-black);
+}
+
+/* ------------------------------------------------
+   Contact
+   ------------------------------------------------ */
+
+.contact-line {
+  color: var(--color-dark);
+  font-size: 0.9375rem;
+}
+
+.contact-line a {
+  color: var(--color-black);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border);
+  transition: border-color 0.2s ease;
+}
+
+.contact-line a:hover {
+  border-bottom-color: var(--color-black);
+}
+
+/* ------------------------------------------------
+   Footer
+   ------------------------------------------------ */
+
+footer {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-light);
+  font-size: 0.8125rem;
+}
