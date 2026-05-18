@@ -1,0 +1,112 @@
+# yoavlurie.com
+
+Yoav Lurie's personal hub. Single-page static site. Sibling to [impactedge.com](https://impactedge.com) — same design system, different content.
+
+- Pure HTML + CSS + vanilla JS. No build step.
+- Deploys to **Cloudflare Pages** from this GitHub repo.
+- Contact form is a **Cloudflare Pages Function** (`/functions/api/contact.ts`) protected by Cloudflare Turnstile and delivered via Resend.
+
+## File structure
+
+```
+/index.html                 — the entire site
+/assets/Yoav-photo.JPG      — hero photo (swap this file to update)
+/assets/favicon*.png        — favicons
+/assets/favicon.ico
+/functions/api/contact.ts   — contact form handler (Pages Function)
+/CNAME                      — yoavlurie.com
+```
+
+## Editing content
+
+All content lives inline in `index.html`, with section comments marking each block.
+
+| Section          | Where to edit                                     |
+| ---------------- | -------------------------------------------------- |
+| Hero / bio       | `<!-- 1. HERO -->`                                 |
+| Elsewhere links  | `<!-- 2. ELSEWHERE -->`                            |
+| **Labs cards**   | `<!-- 3. LABS -->` — placeholders are marked, duplicate a `<li class="lab-card">` block to add another |
+| Contact form     | `<!-- 4. CONTACT -->` (form recipient is set via env vars, not in HTML) |
+| Footer / socials | `<!-- 5. FOOTER -->`                               |
+
+### Labs cards
+
+Each card is a `<li class="lab-card">` with three editable parts:
+
+```html
+<li class="lab-card">
+  <!-- For a clickable project, swap <span> for:
+       <a class="lab-name ext" href="https://example.com" target="_blank" rel="noopener"> -->
+  <span class="lab-name">Project name</span>
+  <p class="lab-desc">One-line description.</p>
+  <!-- Optional pill. Remove the line if no status applies. -->
+  <span class="lab-tag">In Development</span>
+</li>
+```
+
+Valid status pill values are anything you want — common ones: `In Development`, `Shipped`, `Experiment`, `Private Beta`.
+
+### Updating the hero photo
+
+Drop a replacement at `assets/Yoav-photo.JPG`. Keep the path the same (or update both the `<img src>` and the `<link rel="preload">` in `index.html`). Aim for ~1000px wide, optimized JPG.
+
+## Contact form
+
+The form posts JSON to `/api/contact`, which is handled by `functions/api/contact.ts`. The flow:
+
+1. Validate fields.
+2. Verify the Cloudflare Turnstile token server-side.
+3. Send the message via Resend to `CONTACT_TO_EMAIL`.
+
+### Required environment variables
+
+Set these on the Cloudflare Pages project (**Settings → Environment variables**), for both **Production** and **Preview**:
+
+| Variable                | Type   | Value                                          |
+| ----------------------- | ------ | ---------------------------------------------- |
+| `TURNSTILE_SECRET_KEY`  | Secret | From Cloudflare → Turnstile → widget settings  |
+| `RESEND_API_KEY`        | Secret | From resend.com → API Keys                     |
+| `CONTACT_TO_EMAIL`      | Plain  | `yoavlurie@gmail.com`                          |
+| `CONTACT_FROM_EMAIL`    | Plain  | A verified Resend sender, e.g. `hello@yoavlurie.com` |
+
+### Turnstile site key
+
+The **site key** is public and lives in `index.html` on the `.cf-turnstile` div:
+
+```html
+<div class="turnstile-slot cf-turnstile" data-sitekey="…" …></div>
+```
+
+Replace the placeholder `data-sitekey` with the real value from Cloudflare → Turnstile when you create the widget for `yoavlurie.com`.
+
+## Deployment
+
+1. **Push to GitHub** — create the repo (e.g. `yoavlurie/yoavlurie.com`) and push `main`.
+2. **Cloudflare Pages** — *Create project → Connect to Git → Select repo*.
+   - **Build command:** *(leave blank)*
+   - **Build output directory:** `/`
+   - **Root directory:** *(leave default)*
+3. **Add the env vars** listed above.
+4. **Add the custom domain** `yoavlurie.com` under *Custom domains*. The `CNAME` file in this repo is purely for documentation — Cloudflare Pages reads the custom-domain setting in the dashboard, not the file.
+5. **Verify the contact form end-to-end** by submitting a real message before announcing the site.
+
+## Local preview
+
+No build step. To preview locally:
+
+```bash
+# Any static server works:
+python3 -m http.server 8000
+# or:
+npx serve .
+```
+
+The contact form needs the Cloudflare Pages runtime to handle `/api/contact`. To test the Function locally, use Wrangler:
+
+```bash
+npx wrangler pages dev .
+```
+
+## Redeploy
+
+Push to `main`. Cloudflare Pages auto-deploys on every push. For preview URLs, push to any branch and open a PR.

@@ -1,0 +1,822 @@
+<!doctype html>
+<!--
+  ============================================================================
+  yoavlurie.com — Yoav Lurie's personal hub.
+  Sibling site to impactedge.com (same design system; different content).
+  Pure HTML + CSS + vanilla JS. No build step. Deploys to Cloudflare Pages.
+
+  EDITING GUIDE
+    · Hero copy:     section "1. HERO"
+    · Elsewhere:     section "2. ELSEWHERE" — link list
+    · Labs cards:    section "3. LABS" — duplicate a <li class="lab-card">
+                     block, swap name / description / status tag / href.
+                     Set href="" (and remove class="ext") on the .lab-name to
+                     make a card non-interactive.
+    · Contact form:  the Worker that handles submissions lives in
+                     /functions/api/contact.ts. Configure env vars on the
+                     Cloudflare Pages project. See README for the full list.
+    · Footer:        social icons + copyright.
+
+  Color/typography tokens live in :root below — match impactedge.com exactly.
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Yoav Lurie</title>
+  <meta name="description" content="Yoav Lurie — operator, investor, father. Founded Simple Energy, co-built Uplight. Now invests through Impact Edge and writes at yoavlurie.substack.com." />
+  <meta name="author" content="Yoav Lurie" />
+  <meta name="theme-color" content="#FAF8F4" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Yoav Lurie" />
+  <meta property="og:description" content="Operator. Father. Building what's next." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yoavlurie.com" />
+
+  <link rel="canonical" href="https://yoavlurie.com/" />
+
+  <!-- Favicons -->
+  <link rel="icon"             type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon"             type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180"               href="assets/favicon-180.png" />
+  <link rel="shortcut icon"                                  href="assets/favicon.ico" />
+
+  <!-- Preload the hero image (largest contentful paint candidate) -->
+  <link rel="preload" as="image" href="assets/Yoav-photo.JPG" fetchpriority="high" />
+
+  <!-- Fonts: EB Garamond (headlines) + Inter (body) — same as impactedge.com -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" />
+
+  <style>
+    /* ===== Design tokens — IDENTICAL to impactedge.com ===== */
+    :root {
+      --paper:       #FAF8F4;
+      --ink:         #1A1A1A;
+      --charcoal:    #5A5A5A;
+      --forest:      #2D5A3D;
+      --slate-tag:   #71717A;
+      --border-rule: #D4D4D8;
+      --surface-low: #F5F3EF;
+
+      --serif: "EB Garamond", "Iowan Old Style", "Georgia", "Times New Roman", serif;
+      --sans:  "Inter", "Söhne", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+
+      --max: 1100px;
+      --measure: 700px;
+
+      --s-1: 4px;
+      --s-2: 8px;
+      --s-3: 16px;
+      --s-4: 24px;
+      --s-5: 32px;
+      --s-6: 48px;
+      --s-7: 64px;
+      --s-8: 96px;
+      --s-9: 120px;
+    }
+
+    /* ===== Reset ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
+      font-feature-settings: "kern", "liga";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    @media (min-width: 768px) {
+      body { font-size: 18px; }
+    }
+    img, svg { max-width: 100%; height: auto; display: block; }
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+    hr.divider {
+      border: 0;
+      border-top: 1px solid var(--border-rule);
+      margin: var(--s-8) 0;
+    }
+
+    /* ===== Skip link ===== */
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--ink); color: var(--paper);
+      padding: 12px 16px; z-index: 100; font-size: 14px;
+    }
+    .skip-link:focus { left: 16px; top: 16px; }
+
+    /* ===== Focus ===== */
+    :focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 3px;
+    }
+
+    /* ===== Layout ===== */
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--s-4);
+    }
+    @media (min-width: 768px) {
+      .wrap { padding: 0 var(--s-6); }
+    }
+    @media (min-width: 1024px) {
+      .wrap { padding: 0 var(--s-7); }
+    }
+    .measure {
+      max-width: var(--measure);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===== Typography ===== */
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0;
+    }
+    .display-lg {
+      font-size: 48px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    @media (min-width: 768px) {
+      .display-lg { font-size: 72px; }
+    }
+    .headline-md {
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    @media (min-width: 768px) {
+      .headline-md { font-size: 32px; line-height: 1.3; }
+    }
+    .label-caps {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--charcoal);
+      margin: 0 0 var(--s-5);
+    }
+    .tagline {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1.4;
+      color: var(--ink);
+      margin: var(--s-4) 0 var(--s-5);
+    }
+    @media (min-width: 768px) {
+      .tagline { font-size: 24px; }
+    }
+    p { margin: 0 0 var(--s-4); color: var(--ink); }
+    p.bio {
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+    @media (min-width: 768px) {
+      p.bio { font-size: 18px; }
+    }
+    p.bio:last-child { margin-bottom: 0; }
+
+    /* ===== Sections ===== */
+    section {
+      padding: var(--s-7) 0;
+    }
+    @media (min-width: 1024px) {
+      section { padding: var(--s-8) 0; }
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding: var(--s-7) 0;
+    }
+    @media (min-width: 1024px) {
+      .hero { padding: var(--s-9) 0 var(--s-8); }
+    }
+    .hero-grid {
+      display: grid;
+      gap: var(--s-6);
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+    @media (min-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 420px 1fr;
+        gap: var(--s-7);
+      }
+    }
+    .hero-photo {
+      width: 100%;
+      max-width: 420px;
+      margin: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface-low);
+    }
+    .hero-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== Elsewhere — link list ===== */
+    .links-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--s-3);
+    }
+    .links-list li {
+      padding: var(--s-3) 0;
+      border-top: 1px solid var(--border-rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--s-3) var(--s-4);
+    }
+    .links-list li:last-child {
+      border-bottom: 1px solid var(--border-rule);
+    }
+    .link-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink);
+      border-bottom: 1px solid transparent;
+    }
+    a.link-name:hover,
+    a.link-name:focus-visible {
+      color: var(--forest);
+      border-bottom-color: var(--forest);
+    }
+    .link-url {
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--charcoal);
+      border-bottom: 1px solid transparent;
+    }
+    a.link-url:hover,
+    a.link-url:focus-visible {
+      color: var(--forest);
+      border-bottom-color: var(--forest);
+    }
+    .link-clarifier {
+      font-size: 14px;
+      color: var(--charcoal);
+      flex: 1 1 100%;
+      margin: 0;
+    }
+    @media (min-width: 720px) {
+      .link-clarifier {
+        flex: 1 1 auto;
+        margin-left: auto;
+        text-align: right;
+      }
+    }
+
+    /* ===== Labs ===== */
+    .labs-intro {
+      color: var(--charcoal);
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0 0 var(--s-6);
+      max-width: var(--measure);
+    }
+    @media (min-width: 768px) {
+      .labs-intro { font-size: 17px; }
+    }
+    .labs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    @media (min-width: 720px) {
+      .labs-grid { grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+    }
+    .lab-card {
+      border: 1px solid var(--border-rule);
+      border-radius: 4px;
+      padding: var(--s-4);
+      background: var(--paper);
+      transition: box-shadow 200ms ease, border-color 200ms ease;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+    .lab-card:hover {
+      box-shadow: 0 4px 16px rgba(26, 26, 26, 0.06);
+      border-color: #C8C5BE;
+    }
+    .lab-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+      border-bottom: 1px solid transparent;
+      display: inline;
+    }
+    a.lab-name:hover,
+    a.lab-name:focus-visible {
+      color: var(--forest);
+      border-bottom-color: var(--forest);
+    }
+    .lab-desc {
+      margin: 0;
+      color: var(--charcoal);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .lab-tag {
+      align-self: flex-start;
+      margin-top: var(--s-2);
+      background: var(--surface-low);
+      color: var(--slate-tag);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      line-height: 1.3;
+      border-radius: 0;
+    }
+
+    /* ===== External link icon ===== */
+    .ext::after {
+      content: "↗";
+      font-family: var(--sans);
+      font-size: 0.85em;
+      margin-left: 4px;
+      color: var(--charcoal);
+      display: inline-block;
+      transform: translateY(-1px);
+    }
+    a.ext:hover::after,
+    a.ext:focus-visible::after { color: var(--forest); }
+
+    /* ===== Contact form ===== */
+    .contact-intro {
+      color: var(--charcoal);
+      font-size: 16px;
+      margin: 0 0 var(--s-5);
+    }
+    @media (min-width: 768px) {
+      .contact-intro { font-size: 17px; }
+    }
+    .contact-form {
+      max-width: 500px;
+      display: grid;
+      gap: var(--s-4);
+    }
+    .field { display: grid; gap: var(--s-2); }
+    .field label {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--border-rule);
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink);
+      outline: 0;
+      transition: border-color 160ms ease;
+    }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--charcoal) 50%), linear-gradient(135deg, var(--charcoal) 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--forest);
+    }
+    .turnstile-slot { margin-top: var(--s-2); }
+    .btn {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: 4px;
+      border: 1px solid var(--forest);
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+      line-height: 1;
+      background: var(--forest);
+      color: var(--paper);
+      justify-self: start;
+    }
+    .btn:hover:not(:disabled),
+    .btn:focus-visible {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: progress;
+    }
+    .form-status {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--charcoal);
+      margin: 0;
+    }
+    .form-status.is-error { color: #BA1A1A; }
+    .form-status.is-success { color: var(--forest); }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: var(--s-7) 0;
+      border-top: 1px solid var(--border-rule);
+      margin-top: var(--s-7);
+    }
+    @media (min-width: 1024px) {
+      footer { margin-top: var(--s-8); }
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--s-4);
+      text-align: center;
+    }
+    .social-icons {
+      display: flex;
+      gap: var(--s-4);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .social-icons a {
+      color: var(--charcoal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+    }
+    .social-icons a:hover,
+    .social-icons a:focus-visible {
+      color: var(--forest);
+    }
+    .social-icons svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+    .copyright {
+      font-size: 13px;
+      color: var(--charcoal);
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    /* ===== Reduce motion ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ===== Print ===== */
+    @media print {
+      a::after { content: "" !important; }
+      body { font-size: 11pt; background: #fff; }
+      section { padding: 24px 0; page-break-inside: avoid; }
+      .contact-form, footer { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main">
+
+    <!-- ============================================================
+         1. HERO — name, tagline, three-paragraph bio
+         ============================================================ -->
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <figure class="hero-photo">
+            <img src="assets/Yoav-photo.JPG"
+                 alt="Yoav Lurie, outdoors in Northern California"
+                 width="840" height="1050"
+                 loading="eager" decoding="async" fetchpriority="high" />
+          </figure>
+          <div>
+            <h1 class="display-lg">Yoav Lurie</h1>
+            <p class="tagline">Operator. Father. Building what's next.</p>
+
+            <p class="bio">I'm Yoav. I've spent two decades building things I hoped would matter.</p>
+
+            <p class="bio">I founded Simple Energy with my college friend Justin in 2011. Over the next eight years, we nearly went bankrupt, rebuilt the company from the ground up, and merged with four others to form Uplight — a $1.5B public benefit corporation serving more than 100 million utility customers, acquired in 2026.</p>
+
+            <p class="bio">Today, I invest through Impact Edge in companies rebuilding the systems that shape how we live: energy and power, the future of work, trust and human connection, and advanced manufacturing. I live in Boulder, Colorado with my wife Lana and our two kids. I coach my daughter's middle school basketball team, drink too much pour-over coffee, and am quietly building what comes next.</p>
+
+            <p class="bio">I write at <a class="link-url" href="https://yoavlurie.substack.com" target="_blank" rel="noopener">yoavlurie.substack.com</a>. The best way to reach me is below.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap"><hr class="divider" /></div>
+
+    <!-- ============================================================
+         2. ELSEWHERE — link list to external destinations
+         Each <li> has: a primary link, the URL link, and a clarifier note.
+         ============================================================ -->
+    <section aria-labelledby="elsewhere-h">
+      <div class="wrap">
+        <p class="label-caps" id="elsewhere-h">Elsewhere</p>
+        <ul class="links-list">
+          <li>
+            <a class="link-name ext" href="https://impactedge.com" target="_blank" rel="noopener">Impact Edge</a>
+            <a class="link-url" href="https://impactedge.com" target="_blank" rel="noopener">impactedge.com</a>
+            <p class="link-clarifier">Investment portfolio and thesis</p>
+          </li>
+          <li>
+            <a class="link-name ext" href="https://yoavlurie.substack.com" target="_blank" rel="noopener">Substack</a>
+            <a class="link-url" href="https://yoavlurie.substack.com" target="_blank" rel="noopener">yoavlurie.substack.com</a>
+            <p class="link-clarifier">Writing</p>
+          </li>
+          <li>
+            <a class="link-name ext" href="https://linkedin.com/in/yoavlurie" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="link-url" href="https://linkedin.com/in/yoavlurie" target="_blank" rel="noopener">linkedin.com/in/yoavlurie</a>
+            <p class="link-clarifier">Professional</p>
+          </li>
+          <li>
+            <a class="link-name ext" href="https://x.com/yoavlurie" target="_blank" rel="noopener">X</a>
+            <a class="link-url" href="https://x.com/yoavlurie" target="_blank" rel="noopener">x.com/yoavlurie</a>
+            <p class="link-clarifier">Short-form thinking</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap"><hr class="divider" /></div>
+
+    <!-- ============================================================
+         3. LABS — side projects grid
+         To add/edit a card: duplicate a <li class="lab-card"> block.
+           · .lab-name  — project name; wrap in <a class="lab-name ext" href="…">
+                          to make it a link, otherwise keep as <span>.
+           · .lab-desc  — one-line description.
+           · .lab-tag   — optional small status pill: "In Development",
+                          "Shipped", "Experiment", "Private Beta", etc.
+                          Remove the element if no status applies.
+         These four cards are PLACEHOLDERS — replace before public launch.
+         ============================================================ -->
+    <section aria-labelledby="labs-h">
+      <div class="wrap">
+        <p class="label-caps" id="labs-h">Labs</p>
+        <p class="labs-intro">Side projects, experiments, and things I'm building with AI. Some are real products in progress; some are weekend curiosities; all are unfinished in some way.</p>
+
+        <ul class="labs-grid">
+
+          <!-- LAB CARD 1 — replace placeholder content -->
+          <li class="lab-card">
+            <span class="lab-name">[Project One]</span>
+            <p class="lab-desc">One-line description of what it is and why it exists.</p>
+            <span class="lab-tag">In Development</span>
+          </li>
+
+          <!-- LAB CARD 2 — replace placeholder content -->
+          <li class="lab-card">
+            <span class="lab-name">[Project Two]</span>
+            <p class="lab-desc">One-line description.</p>
+            <span class="lab-tag">Experiment</span>
+          </li>
+
+          <!-- LAB CARD 3 — replace placeholder content -->
+          <li class="lab-card">
+            <span class="lab-name">[Project Three]</span>
+            <p class="lab-desc">One-line description.</p>
+            <span class="lab-tag">Shipped</span>
+          </li>
+
+          <!-- LAB CARD 4 — replace placeholder content -->
+          <li class="lab-card">
+            <span class="lab-name">[Project Four]</span>
+            <p class="lab-desc">One-line description.</p>
+            <span class="lab-tag">Private Beta</span>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap"><hr class="divider" /></div>
+
+    <!-- ============================================================
+         4. CONTACT — inline form; submits to /api/contact (Pages Function)
+         Recipient is set via CONTACT_TO_EMAIL env var on the Pages project.
+         ============================================================ -->
+    <section aria-labelledby="contact-h">
+      <div class="wrap">
+        <p class="label-caps" id="contact-h">Contact</p>
+        <p class="contact-intro">The best way to reach me is here. I read everything.</p>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="field">
+            <label for="c-name">Name</label>
+            <input type="text" id="c-name" name="name" required autocomplete="name" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input type="email" id="c-email" name="email" required autocomplete="email" maxlength="200" inputmode="email" />
+          </div>
+          <div class="field">
+            <label for="c-topic">What's this about?</label>
+            <select id="c-topic" name="topic" required>
+              <option value="Investment">Investment</option>
+              <option value="Podcast">Podcast</option>
+              <option value="Press">Press</option>
+              <option value="Personal">Personal</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" required rows="4" maxlength="5000"></textarea>
+          </div>
+
+          <!-- Honeypot — bots fill every field; humans never see this -->
+          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <!-- Cloudflare Turnstile widget.
+               Replace data-sitekey with the real key from Cloudflare → Turnstile
+               (the site key is public; the secret key is set as a Pages env var). -->
+          <div class="turnstile-slot cf-turnstile"
+               data-sitekey="0x4AAAAAADR1M6-nbdJnifo8"
+               data-theme="light"
+               data-size="flexible"></div>
+
+          <button type="submit" class="btn" id="contact-submit">Send</button>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       5. FOOTER — social icons + copyright
+       ============================================================ -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <ul class="social-icons" aria-label="Social links">
+          <li>
+            <a href="https://linkedin.com/in/yoavlurie" target="_blank" rel="noopener" aria-label="Yoav Lurie on LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.95v5.66H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.28V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/yoavlurie" target="_blank" rel="noopener" aria-label="Yoav Lurie on X">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://yoavlurie.substack.com" target="_blank" rel="noopener" aria-label="Yoav Lurie on Substack">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08zM1.46 10.812V24L12 18.11 22.539 24V10.812zM22.539 0H1.46v2.836h21.08z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://instagram.com/yoavlurie" target="_blank" rel="noopener" aria-label="Yoav Lurie on Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 0 0-2.13 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91a5.86 5.86 0 0 0 1.38 2.13 5.86 5.86 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.13-1.38 5.86 5.86 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.13A5.86 5.86 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0m0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32M12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8m6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88"/></svg>
+            </a>
+          </li>
+        </ul>
+        <p class="copyright">© Yoav Lurie 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cloudflare Turnstile script. Loads on page so the widget renders inline. -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+  <script>
+    // === Contact form (no framework) ===
+    (function () {
+      var form   = document.getElementById('contact-form');
+      var status = document.getElementById('contact-status');
+      var submit = document.getElementById('contact-submit');
+
+      function setStatus(msg, kind) {
+        status.textContent = msg || '';
+        status.hidden = !msg;
+        status.classList.remove('is-error', 'is-success');
+        if (kind) status.classList.add('is-' + kind);
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        setStatus('', '');
+
+        var name    = form.name.value.trim();
+        var email   = form.email.value.trim();
+        var topic   = form.topic.value;
+        var message = form.message.value.trim();
+        var trap    = form.website ? form.website.value.trim() : '';
+
+        if (!name || !email || !message) {
+          setStatus('Please fill in all fields.', 'error');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setStatus('That email address doesn’t look right.', 'error');
+          return;
+        }
+
+        var tokenInput = form.querySelector('input[name="cf-turnstile-response"]');
+        var token = tokenInput ? tokenInput.value : '';
+        if (!token) {
+          setStatus('Please complete the human verification check.', 'error');
+          return;
+        }
+
+        submit.disabled = true;
+        var prevLabel = submit.textContent;
+        submit.textContent = 'Sending…';
+        setStatus('Sending…', '');
+
+        try {
+          var res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: name,
+              email: email,
+              topic: topic,
+              message: message,
+              website: trap,
+              token: token
+            })
+          });
+          var data = {};
+          try { data = await res.json(); } catch (_) {}
+
+          if (res.ok && data && data.ok) {
+            form.reset();
+            if (window.turnstile) {
+              try { window.turnstile.reset(); } catch (_) {}
+            }
+            setStatus('Thanks — your message is on its way. I’ll reply directly.', 'success');
+          } else {
+            setStatus((data && data.error) || 'Something went wrong sending your message. Please try again in a moment.', 'error');
+          }
+        } catch (err) {
+          setStatus('Network error. Please try again.', 'error');
+        } finally {
+          submit.disabled = false;
+          submit.textContent = prevLabel;
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
