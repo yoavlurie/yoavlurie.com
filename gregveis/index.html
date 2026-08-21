@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greg Veis, man of the people</title>
+  <meta name="description" content="An affectionate, unofficial tribute to Greg Veis — editor, Duke man, man of the people." />
+  <meta property="og:title" content="Greg Veis, man of the people" />
+  <meta property="og:description" content="All the Greg that's fit to print. An unofficial tribute site." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gregveis.com" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #f7f3ea;
+      --paper-deep: #efe9db;
+      --ink: #1c1a16;
+      --ink-soft: #4d4841;
+      --ink-faint: #8a8378;
+      --rule: #1c1a16;
+      --accent: #a4341f;
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sheet {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem) 4rem;
+    }
+
+    /* ============ MASTHEAD ============ */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .topbar .flag { color: var(--accent); font-weight: 600; }
+
+    .masthead {
+      text-align: center;
+      padding: 2.2rem 0 1.4rem;
+      border-bottom: 4px double var(--rule);
+    }
+    .masthead .kicker {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .masthead h1 {
+      font-size: clamp(2.6rem, 9vw, 6.5rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.015em;
+      margin: 0.75rem 0 0.5rem;
+      text-wrap: balance;
+    }
+    .masthead h1 .comma-clause {
+      display: block;
+      font-size: clamp(1.3rem, 4vw, 2.8rem);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0.01em;
+      margin-top: 0.45rem;
+      color: var(--accent);
+    }
+    .masthead .dateline {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.1rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    /* ============ LEAD ============ */
+    .lead {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    @media (max-width: 760px) { .lead { grid-template-columns: 1fr; } }
+
+    .lead h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.12;
+      text-wrap: balance;
+      margin-bottom: 0.6rem;
+    }
+    .lead .byline {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 1.2rem;
+    }
+    .lead p { margin-bottom: 1rem; font-size: 1.05rem; }
+    .lead p.lede::first-letter {
+      font-size: 3.4em;
+      font-weight: 700;
+      float: left;
+      line-height: 0.85;
+      padding-right: 0.12em;
+      color: var(--accent);
+    }
+    .lead .footnote {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--ink-faint);
+    }
+
+    .portrait {
+      border: 1px solid var(--rule);
+      background: var(--paper-deep);
+      padding: 1rem;
+      text-align: center;
+      align-self: start;
+    }
+    .portrait svg { width: 100%; height: auto; display: block; }
+    .portrait figcaption {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      margin-top: 0.7rem;
+      line-height: 1.5;
+    }
+
+    /* ============ SECTION HEADS ============ */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.6rem 0 1.6rem;
+    }
+    .section-head::before, .section-head::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid var(--rule);
+    }
+    .section-head span {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    /* ============ TIMELINE ============ */
+    .timeline {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0;
+      border: 1px solid var(--rule);
+    }
+    .timeline li {
+      padding: 1.2rem 1.1rem 1.4rem;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-right: -1px;
+      margin-bottom: -1px;
+    }
+    .timeline .era {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+    }
+    .timeline h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0.35rem 0 0.4rem;
+    }
+    .timeline p { font-size: 0.88rem; color: var(--ink-soft); }
+
+    /* ============ PULL QUOTE ============ */
+    .pull {
+      margin: 3rem auto;
+      max-width: 46rem;
+      text-align: center;
+      padding: 0 1rem;
+    }
+    .pull blockquote {
+      font-size: clamp(1.5rem, 3.4vw, 2.3rem);
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+    .pull blockquote::before { content: "\201C"; color: var(--accent); }
+    .pull blockquote::after { content: "\201D"; color: var(--accent); }
+    .pull cite {
+      display: block;
+      margin-top: 0.9rem;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    /* ============ VOX POPULI ============ */
+    .vox {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+    .vox figure {
+      border-top: 3px solid var(--rule);
+      padding-top: 0.9rem;
+    }
+    .vox blockquote { font-size: 1rem; font-style: italic; }
+    .vox figcaption {
+      margin-top: 0.6rem;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    /* ============ FACTS ============ */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      background: var(--paper-deep);
+      border: 1px solid var(--rule);
+      padding: 1.5rem;
+    }
+    .facts div h4 {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .facts div p { font-size: 0.95rem; }
+
+    /* ============ CORRESPONDENCE ============ */
+    .wires {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .wires a {
+      display: block;
+      border: 1px solid var(--rule);
+      padding: 1.2rem 1.3rem;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--paper);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .wires a:hover {
+      background: var(--paper-deep);
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0 var(--rule);
+    }
+    .wires .wire-label {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .wires .wire-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+    .wires .wire-desc {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin-top: 0.3rem;
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      margin-top: 3.5rem;
+      border-top: 4px double var(--rule);
+      padding-top: 1.4rem;
+      text-align: center;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+    footer .disclaimer { max-width: 42rem; margin: 0 auto; }
+    footer .colophon { margin-top: 0.8rem; color: var(--ink-faint); }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+
+    <div class="topbar">
+      <span class="flag">★ Special Commemorative Edition ★</span>
+      <span>Price: Free, As He Would Insist</span>
+    </div>
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <p class="kicker">All the Greg That&rsquo;s Fit to Print</p>
+      <h1>
+        Greg Veis
+        <span class="comma-clause">man of the people</span>
+      </h1>
+      <div class="dateline">
+        <span>Vol. I, No. 1</span>
+        <span>GregVeis.com</span>
+        <span>Circulation: Everyone</span>
+      </div>
+    </header>
+
+    <!-- LEAD STORY -->
+    <section class="lead">
+      <article>
+        <h2>Local Editor Beloved by Public, Sources Confirm; Approval Rating Holds at Improbable High</h2>
+        <p class="byline">From the GregVeis.com Editorial Board</p>
+        <p class="lede">
+          Greg Veis is an American magazine editor, and — per a poll of this
+          publication&rsquo;s entire editorial board — a man of the people. For two
+          decades he has done journalism&rsquo;s most selfless job: making other
+          people&rsquo;s writing better and letting them keep the byline.
+        </p>
+        <p>
+          The record speaks plainly. He edited at <em>GQ</em>. He ran the front of the
+          book at <em>The New York Times Magazine</em>. He was executive editor of
+          <em>The New Republic</em>, and then executive editor of HuffPost&rsquo;s
+          <em>Highline</em>, where his team&rsquo;s deep-dive journalism picked up
+          honors including a Webby. Since 2019 he has been a senior editor at Apple,
+          where the stories he touches reach roughly the population of a mid-sized
+          continent. His own writing has appeared in <em>Esquire</em>,
+          <em>Rolling Stone</em>, <em>Mother Jones</em>, <em>Men&rsquo;s Journal</em>,
+          and elsewhere.
+        </p>
+        <p>
+          Asked to explain his enduring popularity, observers point to a rare
+          combination: the editorial judgment of a broadsheet lifer and the easy
+          charisma of a man who has never once made you feel bad about a typo.*
+        </p>
+        <p class="footnote">
+          *This publication employs a generous fact-checking standard known as
+          &ldquo;vibes, largely.&rdquo; Career facts above are real; the reverence is
+          editorial license.
+        </p>
+      </article>
+
+      <figure class="portrait">
+        <svg viewBox="0 0 400 460" role="img" aria-label="Engraved-style portrait placeholder of an editor at work">
+          <rect width="400" height="460" fill="#efe9db"/>
+          <g stroke="#1c1a16" stroke-width="2" fill="none">
+            <circle cx="200" cy="150" r="70"/>
+            <path d="M130 150 q70 -95 140 0" fill="#1c1a16"/>
+            <path d="M100 330 q100 -90 200 0 l0 80 -200 0 z" fill="#efe9db"/>
+            <path d="M100 330 q100 -90 200 0" />
+            <path d="M185 262 l15 30 15 -30" />
+            <path d="M200 292 l-12 60 12 40 12 -40 z" fill="#a4341f" stroke="none"/>
+            <line x1="120" y1="410" x2="280" y2="410"/>
+          </g>
+          <g fill="#1c1a16" font-family="Georgia, serif" font-size="14" text-anchor="middle">
+            <text x="200" y="440" font-style="italic">The Editor, at rest (artist&#8217;s rendering)</text>
+          </g>
+        </svg>
+        <figcaption>
+          No photograph could be licensed in time for press. The artist assures us
+          the likeness is &ldquo;spiritually accurate.&rdquo;
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- TIMELINE -->
+    <div class="section-head"><span>A Career in Front Pages</span></div>
+    <ul class="timeline">
+      <li>
+        <span class="era">1999–2003</span>
+        <h3>Duke University</h3>
+        <p>B.A. in Public Policy Analysis. Emerges credentialed, formatted, and ready to cut your lede by 40%.</p>
+      </li>
+      <li>
+        <span class="era">The GQ Years</span>
+        <h3>GQ</h3>
+        <p>Learns the sacred arts of the celebrity profile and the impeccable margin.</p>
+      </li>
+      <li>
+        <span class="era">2010</span>
+        <h3>The New York Times Magazine</h3>
+        <p>Runs the front of the book. The back of the book reportedly grows envious.</p>
+      </li>
+      <li>
+        <span class="era">2012</span>
+        <h3>The New Republic</h3>
+        <p>Executive editor at a 100-year-old magazine. Survives more drama than he caused, which is to say: any.</p>
+      </li>
+      <li>
+        <span class="era">2015–2019</span>
+        <h3>HuffPost Highline</h3>
+        <p>Executive editor of the longform initiative. Deep dives, big swings, Webby-winning work.</p>
+      </li>
+      <li>
+        <span class="era">2019–Present</span>
+        <h3>Apple</h3>
+        <p>Senior editor. Your phone&rsquo;s taste in stories quietly improved. Now you know who to thank.</p>
+      </li>
+    </ul>
+
+    <!-- PULL QUOTE -->
+    <div class="pull">
+      <blockquote>He gave the people longform. The people, in return, gave him this website.</blockquote>
+      <cite>— The GregVeis.com Editorial Board, which is unaffiliated with Mr.&nbsp;Veis and frankly overdue for a fact-check</cite>
+    </div>
+
+    <!-- VOX POPULI -->
+    <div class="section-head"><span>Vox Populi</span></div>
+    <section class="vox">
+      <figure>
+        <blockquote>A man of the people? He edited a 9,000-word feature down to 6,500 and every writer involved thanked him. That&rsquo;s not editing, that&rsquo;s diplomacy.</blockquote>
+        <figcaption>— A source close to the matter</figcaption>
+      </figure>
+      <figure>
+        <blockquote>I&rsquo;ve never met him, but I once read a Highline piece straight through on my phone, standing up, on a train. Who do you think made that possible?</blockquote>
+        <figcaption>— Straphanger, name withheld</figcaption>
+      </figure>
+      <figure>
+        <blockquote>Duke, GQ, the Times Magazine, TNR, Highline, Apple. At some point you stop calling it a résumé and start calling it a public service record.</blockquote>
+        <figcaption>— Anonymous admirer, possibly the webmaster</figcaption>
+      </figure>
+    </section>
+
+    <!-- FACTS -->
+    <div class="section-head"><span>The Record</span></div>
+    <section class="facts">
+      <div>
+        <h4>Occupation</h4>
+        <p>Magazine editor; senior editor at Apple</p>
+      </div>
+      <div>
+        <h4>Education</h4>
+        <p>Duke University, &rsquo;03 — B.A., Public Policy Analysis</p>
+      </div>
+      <div>
+        <h4>Bylines</h4>
+        <p>Esquire, Rolling Stone, Men&rsquo;s Journal, Mother Jones, The New Republic, GQ</p>
+      </div>
+      <div>
+        <h4>Status</h4>
+        <p>Man of the people (uncontested since at least 2003)</p>
+      </div>
+    </section>
+
+    <!-- CORRESPONDENCE -->
+    <div class="section-head"><span>Correspondence &amp; Wires</span></div>
+    <section class="wires">
+      <a href="https://www.linkedin.com/in/greg-veis-6ab0a7148" target="_blank" rel="noopener">
+        <span class="wire-label">The Professional Wire</span>
+        <div class="wire-name">LinkedIn</div>
+        <p class="wire-desc">The résumé, in its natural habitat.</p>
+      </a>
+      <a href="https://x.com/gpveis" target="_blank" rel="noopener">
+        <span class="wire-label">The Fast Wire</span>
+        <div class="wire-name">X / Twitter</div>
+        <p class="wire-desc">@gpveis — dispatches at the speed of news.</p>
+      </a>
+      <a href="https://www.instagram.com/gpveis" target="_blank" rel="noopener">
+        <span class="wire-label">The Picture Desk</span>
+        <div class="wire-name">Instagram</div>
+        <p class="wire-desc">@gpveis — the visual record.</p>
+      </a>
+    </section>
+
+    <footer>
+      <p class="disclaimer">
+        GregVeis.com is an unofficial, affectionate fan publication. It is not
+        affiliated with, endorsed by, or fact-checked by Greg Veis, Apple, or any
+        outlet he has ever improved. Career details are drawn from the public
+        record; the adulation is entirely our own.
+      </p>
+      <p class="colophon">Published with admiration · Printed on 100% recycled electrons</p>
+    </footer>
+
+  </div>
+</body>
+</html>
