@@ -10,10 +10,17 @@ Yoav Lurie's personal hub. Single-page static site. Sibling to [impactedge.com](
 
 ```
 /index.html                 — the entire site
-/assets/Yoav-photo.JPG      — hero photo (swap this file to update)
+/404.html                   — not-found page
+/assets/Yoav-photo.webp     — hero photo as shown on the page
+/assets/Yoav-photo.png      — hero photo original (referenced by the JSON-LD)
+/assets/og-image.jpg        — 1200×630 link-preview card
+/assets/fonts/*.woff2       — self-hosted EB Garamond + Inter
 /assets/favicon*.png        — favicons
 /assets/favicon.ico
 /functions/api/contact.ts   — contact form handler (Pages Function)
+/gregveis/index.html        — takedown notice (noindex)
+/_headers                   — Cloudflare Pages response headers
+/robots.txt, /sitemap.xml
 /CNAME                      — yoavlurie.com
 ```
 
@@ -25,9 +32,12 @@ All content lives inline in `index.html`, with section comments marking each blo
 | ---------------- | -------------------------------------------------- |
 | Hero / bio       | `<!-- 1. HERO -->`                                 |
 | Elsewhere links  | `<!-- 2. ELSEWHERE -->`                            |
-| **Labs cards**   | `<!-- 3. LABS -->` — placeholders are marked, duplicate a `<li class="lab-card">` block to add another |
-| Contact form     | `<!-- 4. CONTACT -->` (form recipient is set via env vars, not in HTML) |
-| Footer / socials | `<!-- 5. FOOTER -->`                               |
+| Board & community | `<!-- 3. BOARD & COMMUNITY -->`                   |
+| **Labs cards**   | `<!-- 4. LABS -->` — duplicate a `<li class="lab-card">` block to add another |
+| Contact form     | `<!-- 5. CONTACT -->` (form recipient is set via env vars, not in HTML) |
+| Footer / socials | `<!-- 6. FOOTER -->`                               |
+
+The short bio under the name also appears as the meta description, `og:description` and `twitter:description` in `<head>`. Change all four together.
 
 ### Labs cards
 
@@ -48,7 +58,14 @@ Valid status pill values are anything you want — common ones: `In Development`
 
 ### Updating the hero photo
 
-Drop a replacement at `assets/Yoav-photo.JPG`. Keep the path the same (or update both the `<img src>` and the `<link rel="preload">` in `index.html`). Aim for ~1000px wide, optimized JPG.
+The page shows `assets/Yoav-photo.webp`; `assets/Yoav-photo.png` is the original and is what the JSON-LD `image` points to. To replace the photo:
+
+1. Save the new original as `assets/Yoav-photo.png`, portrait 3:4, ideally 1200×1600.
+2. Export a WebP copy to `assets/Yoav-photo.webp` at about 840×1120 (2× the 420px display width).
+3. Update the `width` / `height` attributes on the `<img>` in `index.html` to the WebP's pixel size.
+4. Regenerate `assets/og-image.jpg` (1200×630: photo on the left, name and tagline on the right, same fonts and colors as the site).
+
+The current photo is only 384×512, so it is slightly soft on high-density screens.
 
 ## Contact form
 
@@ -77,7 +94,7 @@ The **site key** is public and lives in `index.html` on the `.cf-turnstile` div:
 <div class="turnstile-slot cf-turnstile" data-sitekey="…" …></div>
 ```
 
-Replace the placeholder `data-sitekey` with the real value from Cloudflare → Turnstile when you create the widget for `yoavlurie.com`.
+The Turnstile script is not in the HTML. The inline script at the bottom of `index.html` loads it when the form nears the viewport or gets focus.
 
 ## Deployment
 
