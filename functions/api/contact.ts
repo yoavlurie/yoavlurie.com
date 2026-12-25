@@ -126,7 +126,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
 
-  const name    = (body.name    || "").toString().trim().slice(0, 120);
+  // Name goes into the email subject, so drop control characters (incl. CR/LF).
+  const name    = (body.name    || "").toString().replace(/[\u0000-\u001F\u007F]+/g, " ").trim().slice(0, 120);
   const email   = (body.email   || "").toString().trim().slice(0, 200);
   const topicIn = (body.topic   || "").toString().trim().slice(0, 40);
   const topic   = ALLOWED_TOPICS.includes(topicIn) ? topicIn : "Other";

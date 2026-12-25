@@ -1,0 +1,19 @@
+# Cloudflare Pages response headers. Syntax: a path pattern, then indented headers.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+# Font files never change at a given name.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images keep their names when swapped, so cache for a day only.
+/assets/*
+  Cache-Control: public, max-age=86400
+
+# Taken down at Greg's request. Keep it out of search results.
+/gregveis/*
+  X-Robots-Tag: noindex, nofollow

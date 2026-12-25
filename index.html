@@ -8,7 +8,8 @@
   EDITING GUIDE
     · Hero copy:     section "1. HERO"
     · Elsewhere:     section "2. ELSEWHERE" — link list
-    · Labs cards:    section "3. LABS" — duplicate a <li class="lab-card">
+    · Board:         section "3. BOARD & COMMUNITY"
+    · Labs cards:    section "4. LABS" — duplicate a <li class="lab-card">
                      block, swap name / description / status tag / href.
                      Set href="" (and remove class="ext") on the .lab-name to
                      make a card non-interactive.
@@ -25,16 +26,32 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <title>Yoav Lurie</title>
-  <meta name="description" content="Yoav Lurie is Executive Chairman of Momentum Optics and invests through Impact Edge. He co-founded Simple Energy in 2010 and exited Uplight in 2021 at a $1.5B valuation." />
+  <title>Yoav Lurie — Momentum Optics, Impact Edge</title>
+  <meta name="description" content="Founder/operator and impact investor in Boulder, CO. Executive Chairman of Momentum Optics and founder of Impact Edge. Previously founded Simple Energy (became Uplight) and Camp Kesem." />
   <meta name="author" content="Yoav Lurie" />
   <meta name="theme-color" content="#FAF8F4" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Yoav Lurie" />
-  <meta property="og:description" content="Operator. Father. Building what's next." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://yoavlurie.com" />
+  <meta property="og:title" content="Yoav Lurie — Momentum Optics, Impact Edge" />
+  <meta property="og:description" content="Founder/operator and impact investor in Boulder, CO. Executive Chairman of Momentum Optics and founder of Impact Edge. Previously founded Simple Energy (became Uplight) and Camp Kesem." />
+  <meta property="og:type" content="profile" />
+  <meta property="profile:first_name" content="Yoav" />
+  <meta property="profile:last_name" content="Lurie" />
+  <meta property="og:url" content="https://yoavlurie.com/" />
+  <meta property="og:site_name" content="Yoav Lurie" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://yoavlurie.com/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Yoav Lurie" />
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@yoavlurie" />
+  <meta name="twitter:creator" content="@yoavlurie" />
+  <meta name="twitter:title" content="Yoav Lurie — Momentum Optics, Impact Edge" />
+  <meta name="twitter:description" content="Founder/operator and impact investor in Boulder, CO. Executive Chairman of Momentum Optics and founder of Impact Edge. Previously founded Simple Energy (became Uplight) and Camp Kesem." />
+  <meta name="twitter:image" content="https://yoavlurie.com/assets/og-image.jpg" />
 
   <link rel="canonical" href="https://yoavlurie.com/" />
 
@@ -52,10 +69,28 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://yoavlurie.com/#website",
+        "url": "https://yoavlurie.com/",
+        "name": "Yoav Lurie",
+        "inLanguage": "en-US",
+        "publisher": { "@id": "https://yoavlurie.com/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://yoavlurie.com/#profilepage",
+        "url": "https://yoavlurie.com/",
+        "name": "Yoav Lurie",
+        "isPartOf": { "@id": "https://yoavlurie.com/#website" },
+        "about": { "@id": "https://yoavlurie.com/#person" },
+        "mainEntity": { "@id": "https://yoavlurie.com/#person" }
+      },
+      {
         "@type": "Person",
         "@id": "https://yoavlurie.com/#person",
         "name": "Yoav Lurie",
         "url": "https://yoavlurie.com/",
+        "mainEntityOfPage": { "@id": "https://yoavlurie.com/#profilepage" },
         "image": "https://yoavlurie.com/assets/Yoav-photo.png",
         "jobTitle": "Executive Chairman, Momentum Optics",
         "description": "Yoav Lurie is Executive Chairman of Momentum Optics and invests through Impact Edge in companies rebuilding the systems that shape how we live: energy and power, the future of work, trust and human connection, and advanced manufacturing. He co-founded Simple Energy in 2010 and exited Uplight in 2021, at a $1.5B valuation.",
@@ -102,6 +137,7 @@
         "@type": "Organization",
         "@id": "https://yoavlurie.com/#momentum-optics",
         "name": "Momentum Optics",
+        "url": "https://momentumoptics.com/",
         "employee": { "@id": "https://yoavlurie.com/#person" }
       },
       {
@@ -118,22 +154,44 @@
   }
   </script>
 
-  <!-- Favicons -->
-  <link rel="icon"             type="image/png" sizes="32x32" href="assets/favicon-32.png" />
-  <link rel="icon"             type="image/png" sizes="16x16" href="assets/favicon-16.png" />
-  <link rel="apple-touch-icon" sizes="180x180"               href="assets/favicon-180.png" />
-  <link rel="shortcut icon"                                  href="assets/favicon.ico" />
+  <!-- Favicons (root-relative so they also resolve from 404.html) -->
+  <link rel="icon"             type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="icon"             type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180"               href="/assets/favicon-180.png" />
+  <link rel="shortcut icon"                                  href="/assets/favicon.ico" />
 
-  <!-- Preload the hero image (largest contentful paint candidate) -->
-  <link rel="preload" as="image" href="assets/Yoav-photo.png" fetchpriority="high" />
-
-  <!-- Fonts: EB Garamond (headlines) + Inter (body) — same as impactedge.com -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" />
+  <!-- Preload the hero image (LCP) and the two fonts used above the fold.
+       Fonts are self-hosted in /assets/fonts: no third-party request, no
+       render-blocking stylesheet. -->
+  <link rel="preload" as="image" href="/assets/Yoav-photo.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="font" href="/assets/fonts/eb-garamond-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/inter-latin.woff2" type="font/woff2" crossorigin />
 
   <style>
+    /* ===== Fonts: EB Garamond (headlines) + Inter (body), same as impactedge.com.
+       Variable woff2 files, latin subset, self-hosted. ===== */
+    @font-face {
+      font-family: "EB Garamond";
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url("/assets/fonts/eb-garamond-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "EB Garamond";
+      font-style: italic;
+      font-weight: 400 500;
+      font-display: swap;
+      src: url("/assets/fonts/eb-garamond-italic-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url("/assets/fonts/inter-latin.woff2") format("woff2");
+    }
+
     /* ===== Design tokens — IDENTICAL to impactedge.com ===== */
     :root {
       --paper:       #FAF8F4;
@@ -281,6 +339,7 @@
     /* ===== Sections ===== */
     section {
       padding: var(--s-7) 0;
+      scroll-margin-top: var(--s-4);
     }
     @media (min-width: 1024px) {
       section { padding: var(--s-8) 0; }
@@ -496,7 +555,7 @@
       line-height: 1.5;
       color: var(--ink);
       outline: 0;
-      transition: border-color 160ms ease;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
     }
     .field textarea { min-height: 110px; resize: vertical; }
     .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--charcoal) 50%), linear-gradient(135deg, var(--charcoal) 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
@@ -504,6 +563,12 @@
     .field select:focus,
     .field textarea:focus {
       border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(45, 90, 61, 0.18);
+    }
+    .field textarea { display: block; }
+    .honeypot {
+      position: absolute; left: -9999px;
+      width: 1px; height: 1px; overflow: hidden;
     }
     .turnstile-slot { margin-top: var(--s-2); }
     .btn {
@@ -613,20 +678,24 @@
   <main id="main">
 
     <!-- ============================================================
-         1. HERO — name, tagline, three-paragraph bio
+         1. HERO — name, tagline, short bio, longer first-person bio
          ============================================================ -->
     <header class="hero">
       <div class="wrap">
         <div class="hero-grid">
           <figure class="hero-photo">
-            <img src="assets/Yoav-photo.png"
+            <img src="/assets/Yoav-photo.webp"
                  alt="Yoav Lurie, outdoors in Northern California"
-                 width="840" height="1050"
+                 width="384" height="512"
                  loading="eager" decoding="async" fetchpriority="high" />
           </figure>
           <div>
             <h1 class="display-lg">Yoav Lurie</h1>
             <p class="tagline">Operator. Father. Building what's next.</p>
+
+            <!-- Short bio. The meta description and og:description in <head>
+                 use this exact text; change all three together. -->
+            <p class="bio">Founder/operator and impact investor in Boulder, CO. Executive Chairman of Momentum Optics and founder of Impact Edge. Previously founded Simple Energy (became Uplight) and Camp Kesem.</p>
 
             <p class="bio">I'm Yoav. I'm Executive Chairman of Momentum Optics, and I invest through Impact Edge in companies rebuilding the systems that shape how we live: energy and power, the future of work, trust and human connection, and advanced manufacturing.</p>
 
@@ -648,8 +717,13 @@
          ============================================================ -->
     <section aria-labelledby="elsewhere-h">
       <div class="wrap">
-        <p class="label-caps" id="elsewhere-h">Elsewhere</p>
+        <h2 class="label-caps" id="elsewhere-h">Elsewhere</h2>
         <ul class="links-list">
+          <li>
+            <a class="link-name ext" href="https://momentumoptics.com" target="_blank" rel="noopener">Momentum Optics</a>
+            <a class="link-url" href="https://momentumoptics.com" target="_blank" rel="noopener">momentumoptics.com</a>
+            <p class="link-clarifier">Precision optics manufacturing</p>
+          </li>
           <li>
             <a class="link-name ext" href="https://impactedge.com" target="_blank" rel="noopener">Impact Edge</a>
             <a class="link-url" href="https://impactedge.com" target="_blank" rel="noopener">impactedge.com</a>
@@ -661,8 +735,8 @@
             <p class="link-clarifier">Writing</p>
           </li>
           <li>
-            <a class="link-name ext" href="https://linkedin.com/in/yoavlurie" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="link-url" href="https://linkedin.com/in/yoavlurie" target="_blank" rel="noopener">linkedin.com/in/yoavlurie</a>
+            <a class="link-name ext" href="https://www.linkedin.com/in/yoavlurie" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="link-url" href="https://www.linkedin.com/in/yoavlurie" target="_blank" rel="noopener">linkedin.com/in/yoavlurie</a>
             <p class="link-clarifier">Professional</p>
           </li>
           <li>
@@ -677,7 +751,37 @@
     <div class="wrap"><hr class="divider" /></div>
 
     <!-- ============================================================
-         3. LABS — side projects grid
+         3. BOARD & COMMUNITY — same list style as Elsewhere, no links.
+         Each <li> has: the organization and a role note.
+         ============================================================ -->
+    <section aria-labelledby="board-h">
+      <div class="wrap">
+        <h2 class="label-caps" id="board-h">Board &amp; community</h2>
+        <ul class="links-list">
+          <li>
+            <span class="link-name">YPO Boulder</span>
+            <p class="link-clarifier">Past Chapter Chair</p>
+          </li>
+          <li>
+            <span class="link-name">Summit Middle School</span>
+            <p class="link-clarifier">District Accountability Committee</p>
+          </li>
+          <li>
+            <span class="link-name">Kesem</span>
+            <p class="link-clarifier">National board, past President</p>
+          </li>
+          <li>
+            <span class="link-name">Techstars Boulder</span>
+            <p class="link-clarifier">Mentor</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap"><hr class="divider" /></div>
+
+    <!-- ============================================================
+         4. LABS — side projects grid
          To add/edit a card: duplicate a <li class="lab-card"> block.
            · .lab-name  — project name; wrap in <a class="lab-name ext" href="…">
                           to make it a link, otherwise keep as <span>.
@@ -688,7 +792,7 @@
          ============================================================ -->
     <section aria-labelledby="labs-h">
       <div class="wrap">
-        <p class="label-caps" id="labs-h">Labs</p>
+        <h2 class="label-caps" id="labs-h">Labs</h2>
         <p class="labs-intro">Side projects, experiments, and things I'm building with AI. Some are real products in progress; some are weekend curiosities; all are unfinished in some way.</p>
 
         <ul class="labs-grid">
@@ -707,12 +811,12 @@
     <div class="wrap"><hr class="divider" /></div>
 
     <!-- ============================================================
-         4. CONTACT — inline form; submits to /api/contact (Pages Function)
+         5. CONTACT — inline form; submits to /api/contact (Pages Function)
          Recipient is set via CONTACT_TO_EMAIL env var on the Pages project.
          ============================================================ -->
-    <section aria-labelledby="contact-h">
+    <section id="contact" aria-labelledby="contact-h">
       <div class="wrap">
-        <p class="label-caps" id="contact-h">Contact</p>
+        <h2 class="label-caps" id="contact-h">Contact</h2>
         <p class="contact-intro">The best way to reach me is here. I read everything.</p>
 
         <form id="contact-form" class="contact-form" novalidate>
@@ -740,17 +844,18 @@
           </div>
 
           <!-- Honeypot — bots fill every field; humans never see this -->
-          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+          <div class="honeypot" aria-hidden="true">
             <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
           </div>
 
-          <!-- Cloudflare Turnstile widget.
-               Replace data-sitekey with the real key from Cloudflare → Turnstile
-               (the site key is public; the secret key is set as a Pages env var). -->
+          <!-- Cloudflare Turnstile widget. The site key is public; the secret
+               key is a Pages env var. The script is loaded lazily (see below). -->
           <div class="turnstile-slot cf-turnstile"
                data-sitekey="0x4AAAAAADR1M6-nbdJnifo8"
                data-theme="light"
                data-size="flexible"></div>
+
+          <noscript><p class="form-status is-error">This form needs JavaScript to send. Please enable it and reload.</p></noscript>
 
           <button type="submit" class="btn" id="contact-submit">Send</button>
           <p class="form-status" id="contact-status" role="status" aria-live="polite" hidden></p>
@@ -761,14 +866,14 @@
   </main>
 
   <!-- ============================================================
-       5. FOOTER — social icons + copyright
+       6. FOOTER — social icons + copyright
        ============================================================ -->
   <footer>
     <div class="wrap">
       <div class="footer-inner">
         <ul class="social-icons" aria-label="Social links">
           <li>
-            <a href="https://linkedin.com/in/yoavlurie" target="_blank" rel="noopener" aria-label="Yoav Lurie on LinkedIn">
+            <a href="https://www.linkedin.com/in/yoavlurie" target="_blank" rel="noopener" aria-label="Yoav Lurie on LinkedIn">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.95v5.66H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.28V1.72C24 .77 23.2 0 22.22 0z"/></svg>
             </a>
           </li>
@@ -788,20 +893,53 @@
             </a>
           </li>
         </ul>
-        <p class="copyright">© Yoav Lurie 2026</p>
+        <p class="copyright">© Yoav Lurie <span id="year">2026</span></p>
       </div>
     </div>
   </footer>
 
-  <!-- Cloudflare Turnstile script. Loads on page so the widget renders inline. -->
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-
   <script>
+    // === Footer year ===
+    document.getElementById('year').textContent = new Date().getFullYear();
+
     // === Contact form (no framework) ===
     (function () {
       var form   = document.getElementById('contact-form');
       var status = document.getElementById('contact-status');
       var submit = document.getElementById('contact-submit');
+
+      // Load Cloudflare Turnstile only when the form is near the viewport or
+      // gets focus, so first paint makes no third-party request.
+      var turnstileRequested = false;
+      function loadTurnstile() {
+        if (turnstileRequested) return;
+        turnstileRequested = true;
+        var s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+        s.async = true;
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) {
+            io.disconnect();
+            loadTurnstile();
+          }
+        }, { rootMargin: '800px 0px' });
+        io.observe(form);
+      } else {
+        loadTurnstile();
+      }
+      form.addEventListener('focusin', loadTurnstile);
+
+      // A Turnstile token can be verified once. After any failed send, get a
+      // fresh one so the retry isn't rejected.
+      function resetTurnstile() {
+        if (window.turnstile) {
+          try { window.turnstile.reset(); } catch (_) {}
+        }
+      }
 
       function setStatus(msg, kind) {
         status.textContent = msg || '';
@@ -810,30 +948,35 @@
         if (kind) status.classList.add('is-' + kind);
       }
 
+      function fail(msg, field) {
+        setStatus(msg, 'error');
+        if (field) field.focus();
+      }
+
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
         setStatus('', '');
 
-        var name    = form.name.value.trim();
-        var email   = form.email.value.trim();
-        var topic   = form.topic.value;
-        var message = form.message.value.trim();
-        var trap    = form.website ? form.website.value.trim() : '';
+        var name    = form.elements.name.value.trim();
+        var email   = form.elements.email.value.trim();
+        var topic   = form.elements.topic.value;
+        var message = form.elements.message.value.trim();
+        var trap    = form.elements.website ? form.elements.website.value.trim() : '';
 
-        if (!name || !email || !message) {
-          setStatus('Please fill in all fields.', 'error');
-          return;
-        }
+        if (!name)    return fail('Please add your name.', form.elements.name);
+        if (!email)   return fail('Please add your email.', form.elements.email);
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          setStatus('That email address doesn’t look right.', 'error');
-          return;
+          return fail('That email address doesn’t look right.', form.elements.email);
         }
+        if (!message) return fail('Please add a message.', form.elements.message);
 
         var tokenInput = form.querySelector('input[name="cf-turnstile-response"]');
         var token = tokenInput ? tokenInput.value : '';
         if (!token) {
-          setStatus('Please complete the human verification check.', 'error');
-          return;
+          loadTurnstile();
+          return fail(window.turnstile
+            ? 'Please complete the human verification check.'
+            : 'The human verification check is still loading. Please try again in a few seconds.');
         }
 
         submit.disabled = true;
@@ -859,14 +1002,14 @@
 
           if (res.ok && data && data.ok) {
             form.reset();
-            if (window.turnstile) {
-              try { window.turnstile.reset(); } catch (_) {}
-            }
-            setStatus('Thanks — your message is on its way. I’ll reply directly.', 'success');
+            resetTurnstile();
+            setStatus('Thanks. Your message is on its way. I’ll reply directly.', 'success');
           } else {
+            resetTurnstile();
             setStatus((data && data.error) || 'Something went wrong sending your message. Please try again in a moment.', 'error');
           }
         } catch (err) {
+          resetTurnstile();
           setStatus('Network error. Please try again.', 'error');
         } finally {
           submit.disabled = false;
