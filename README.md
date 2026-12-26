@@ -3,7 +3,7 @@
 Yoav Lurie's personal hub. Single-page static site. Sibling to [impactedge.com](https://impactedge.com) — same design system, different content.
 
 - Pure HTML + CSS + vanilla JS. No build step.
-- Deploys to **Cloudflare Pages** from this GitHub repo.
+- Hosted on **Cloudflare Pages** (project `yoavlurie-com`), published by GitHub Actions on every push to `main`.
 - Contact form is a **Cloudflare Pages Function** (`/functions/api/contact.ts`) protected by Cloudflare Turnstile and delivered via Resend.
 
 ## File structure
@@ -21,7 +21,8 @@ Yoav Lurie's personal hub. Single-page static site. Sibling to [impactedge.com](
 /gregveis/index.html        — takedown notice (noindex)
 /_headers                   — Cloudflare Pages response headers
 /robots.txt, /sitemap.xml
-/CNAME                      — yoavlurie.com
+/CNAME                      — yoavlurie.com (documentation only)
+/.github/workflows/deploy.yml — publishes the site on push to main
 ```
 
 ## Editing content
@@ -77,7 +78,7 @@ The form posts JSON to `/api/contact`, which is handled by `functions/api/contac
 
 ### Required environment variables
 
-Set these on the Cloudflare Pages project (**Settings → Environment variables**), for both **Production** and **Preview**:
+These are set on the `yoavlurie-com` Pages project (**Settings → Environment variables**, Production). Deploys don't touch them:
 
 | Variable                | Type   | Value                                          |
 | ----------------------- | ------ | ---------------------------------------------- |
@@ -98,14 +99,22 @@ The Turnstile script is not in the HTML. The inline script at the bottom of `ind
 
 ## Deployment
 
-1. **Push to GitHub** — create the repo (e.g. `yoavlurie/yoavlurie.com`) and push `main`.
-2. **Cloudflare Pages** — *Create project → Connect to Git → Select repo*.
-   - **Build command:** *(leave blank)*
-   - **Build output directory:** `/`
-   - **Root directory:** *(leave default)*
-3. **Add the env vars** listed above.
-4. **Add the custom domain** `yoavlurie.com` under *Custom domains*. The `CNAME` file in this repo is purely for documentation — Cloudflare Pages reads the custom-domain setting in the dashboard, not the file.
-5. **Verify the contact form end-to-end** by submitting a real message before announcing the site.
+Every push to `main` runs `.github/workflows/deploy.yml`, which uploads the site to the Cloudflare Pages project **`yoavlurie-com`** and then checks that yoavlurie.com serves the new `index.html`. To redeploy without a change, run the workflow by hand from the repo's **Actions** tab.
+
+`yoavlurie-com` is a direct-upload project. Cloudflare can't connect it to Git, so nothing publishes the site except this workflow or a manual upload. `README.md`, `CLAUDE.md`, `CNAME` and the dotfiles are not published.
+
+The workflow needs two repository secrets (**GitHub → Settings → Secrets and variables → Actions**):
+
+| Secret                  | Value                                                        |
+| ----------------------- | ------------------------------------------------------------ |
+| `CLOUDFLARE_API_TOKEN`  | Cloudflare API token with only *Account → Cloudflare Pages → Edit* |
+| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account ID                                    |
+
+There are no preview URLs for branches or pull requests. Preview locally instead.
+
+### The `gregveis` project
+
+A second Pages project, `gregveis`, serves gregveis.com. It is connected to this repo and publishes only the `gregveis/` folder. Its automatic builds are switched off, so changes to that folder don't reach gregveis.com by themselves. A "Cloudflare Pages" check from `gregveis` says nothing about yoavlurie.com.
 
 ## Local preview
 
@@ -123,7 +132,3 @@ The contact form needs the Cloudflare Pages runtime to handle `/api/contact`. To
 ```bash
 npx wrangler pages dev .
 ```
-
-## Redeploy
-
-Push to `main`. Cloudflare Pages auto-deploys on every push. For preview URLs, push to any branch and open a PR.

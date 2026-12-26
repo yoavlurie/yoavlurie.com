@@ -1,6 +1,6 @@
 # yoavlurie.com
 
-Yoav Lurie's personal site. One static page, no build step, deployed by Cloudflare Pages on every push to `main`. See `README.md` for file layout, env vars and deployment.
+Yoav Lurie's personal site. One static page, no build step. `.github/workflows/deploy.yml` publishes it to the Cloudflare Pages project `yoavlurie-com` on every push to `main`. See `README.md` for file layout, env vars and deployment.
 
 ## Rules for changes
 
@@ -11,6 +11,12 @@ Yoav Lurie's personal site. One static page, no build step, deployed by Cloudfla
 - **JSON-LD**: never change the Person `@id` (`https://yoavlurie.com/#person`). When a new profile link is added to the page, add it to `sameAs`.
 - **`/gregveis/`** is a takedown notice at Greg's request. Leave it as is and keep it noindex.
 - **No third-party requests on first load.** Fonts are self-hosted; Turnstile loads lazily near the contact form.
+
+## Deploying
+
+- **Change the site by pull request to `main`.** Don't push to `main` directly or upload to Cloudflare by hand. Check for open pull requests first, so two sessions don't do the same work.
+- **`yoavlurie-com` is the only project that serves yoavlurie.com.** The `gregveis` project is also connected to this repo but serves only gregveis.com. Its builds and checks say nothing about this site.
+- **Merged isn't live.** Before saying a change is live, check the deploy workflow run and yoavlurie.com itself.
 
 ## Checking work
 
