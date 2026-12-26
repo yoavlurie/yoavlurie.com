@@ -7,7 +7,8 @@ Yoav Lurie's personal site. One static page, no build step. `.github/workflows/d
 - **Design is fixed.** Colors, type and spacing mirror impactedge.com. Make content changes inside the existing patterns (`.links-list`, `.lab-card`, `.label-caps` headings). Don't restyle or re-space unless Yoav asks for it.
 - **Don't invent facts.** No projects, roles, dates or numbers beyond what Yoav has supplied. Use his wording verbatim when he gives quoted copy.
 - **Bio facts already settled** (commit c58b1aa): Simple Energy was co-founded in 2010 with Justin Segall; the $1.5B figure belongs to the 2021 Uplight exit; Uplight's 2026 acquisition came after his involvement; Duke AB in Public Policy Studies, 2005. The page leads with present roles (Momentum Optics, Impact Edge), history second.
-- **Short bio lives in four places**: the paragraph under the name, `<meta name="description">`, `og:description`, `twitter:description`. Keep them identical.
+- **Summary lives in three places**: `<meta name="description">`, `og:description`, `twitter:description`. Keep them identical. The visible two-paragraph bio is separate copy supplied by Yoav; keep it verbatim.
+- **Kesem**: Yoav co-created its second chapter (at Duke). Never say he founded Kesem.
 - **JSON-LD**: never change the Person `@id` (`https://yoavlurie.com/#person`). When a new profile link is added to the page, add it to `sameAs`.
 - **`/gregveis/`** is a takedown notice at Greg's request. Leave it as is and keep it noindex.
 - **No third-party requests on first load.** Fonts are self-hosted; Turnstile loads lazily near the contact form.

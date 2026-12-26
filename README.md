@@ -33,12 +33,13 @@ All content lives inline in `index.html`, with section comments marking each blo
 | ---------------- | -------------------------------------------------- |
 | Hero / bio       | `<!-- 1. HERO -->`                                 |
 | Elsewhere links  | `<!-- 2. ELSEWHERE -->`                            |
-| Board & community | `<!-- 3. BOARD & COMMUNITY -->`                   |
-| **Labs cards**   | `<!-- 4. LABS -->` — duplicate a `<li class="lab-card">` block to add another |
-| Contact form     | `<!-- 5. CONTACT -->` (form recipient is set via env vars, not in HTML) |
-| Footer / socials | `<!-- 6. FOOTER -->`                               |
+| Leadership       | `<!-- 3. LEADERSHIP -->`                           |
+| Governance, prior boards | `<!-- 4. GOVERNANCE / BOARD & COMMUNITY -->` |
+| **Labs cards**   | `<!-- 5. LABS -->` — duplicate a `<li class="lab-card">` block to add another |
+| Contact form     | `<!-- 6. CONTACT -->` (form recipient is set via env vars, not in HTML) |
+| Footer / recognition / socials | `<!-- 7. FOOTER -->`                 |
 
-The short bio under the name also appears as the meta description, `og:description` and `twitter:description` in `<head>`. Change all four together.
+The one-sentence summary in `<head>` appears three times: meta description, `og:description` and `twitter:description`. Change all three together. The visible bio is longer and separate, but must not contradict it.
 
 ### Labs cards
 
